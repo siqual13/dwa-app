@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Data Warehouse Analytics{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <div class="row align-items-center">
+
+        <!-- TEXT -->
+        <div class="col-md-6 text-light">
+            <h1 class="fw-bold display-4 mb-3" style="color: #060b11;">Data Warehouse Analytics</h1>
+            <p class="text-secondary fs-5 mb-4">
+                A centralized space where you can explore customers, products, and sales through clean visuals and intuitive navigation.
+            </p>
+
+            <a href="/dashboard" class="btn btn-primary btn-lg px-4">
+                Explore Data
+            </a>
+        </div>
+
+        <!-- IMAGE / ILLUSTRATION -->
+        <div class="col-md-6 text-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/4149/4149678.png"
+                 class="img-fluid"
+                 style="max-width: 350px; opacity: 0.9;">
+        </div>
+
+    </div>
+</div>
+<div class="container mt-5">
+
+    <h2 class="fw-bold text-center mb-4" style="color:#1a2b4c;">
+        What you can explore
+    </h2>
+
+    <div class="row text-center g-4">
+
+        <!-- CUSTOMERS -->
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm border-0 h-100"
+                 style="background:#e9f4ff; border-radius:12px;">
+
+                <!-- TECH ICON -->
+                <div class="mb-2">
+                    <svg width="40" height="40" fill="#1a73e8" viewBox="0 0 24 24">
+                        <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+                    </svg>
+                </div>
+
+                <h5 class="fw-bold" style="color:#1a2b4c;">Customers</h5>
+                <p class="text-muted small">Analyze your customer base and behavior.</p>
+                <a href="/customers" class="btn btn-primary btn-sm mt-2">View</a>
+            </div>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm border-0 h-100"
+                 style="background:#e9f4ff; border-radius:12px;">
+
+                <!-- TECH ICON -->
+                <div class="mb-2">
+                    <svg width="40" height="40" fill="#1a73e8" viewBox="0 0 24 24">
+                        <path d="M21 16V8l-9-5-9 5v8l9 5 9-5zm-9 3.3L5 14.5V9.7l7 4 7-4v4.8l-7 4.8z"/>
+                    </svg>
+                </div>
+
+                <h5 class="fw-bold" style="color:#1a2b4c;">Products</h5>
+                <p class="text-muted small">Explore product performance and trends.</p>
+                <a href="/products" class="btn btn-primary btn-sm mt-2">View</a>
+            </div>
+        </div>
+
+        <!-- SALES -->
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm border-0 h-100"
+                 style="background:#e9f4ff; border-radius:12px;">
+
+                <!-- TECH ICON -->
+                <div class="mb-2">
+                    <svg width="40" height="40" fill="#1a73e8" viewBox="0 0 24 24">
+                        <path d="M3 17h2v-7H3v7zm4 0h2V7H7v10zm4 0h2v-4h-2v4zm4 0h2V4h-2v13zm4 0h2v-9h-2v9z"/>
+                    </svg>
+                </div>
+
+                <h5 class="fw-bold" style="color:#1a2b4c;">Sales</h5>
+                <p class="text-muted small">Track recent transactions and patterns.</p>
+                <a href="/sales" class="btn btn-primary btn-sm mt-2">View</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

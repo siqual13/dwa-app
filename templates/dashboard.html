@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5">
+
+{% set active_page = 'overview' %}
+{% include 'dashboard_nav.html' %}
+
+    <h1 class="fw-bold mb-4" style="color:#1a2b4c;">Analytics Dashboard</h1>
+
+<form method="POST" class="mb-4">
+    <label class="fw-bold">Select Year</label>
+    <div class="d-flex gap-2">
+    <select name="year" class="form-select" style="max-width: 200px;">
+
+        <option value="ALL" 
+            {% if selected_year == "ALL" or not selected_year %}selected{% endif %}>
+            ALL
+        </option>
+
+        {% for y in years %}
+            <option value="{{ y }}" 
+                {% if selected_year == y|string %}selected{% endif %}>
+                {{ y }}
+            </option>
+        {% endfor %}
+    </select>
+
+        <button type="submit" class="btn btn-primary">Apply</button>
+    </div>
+</form>
+
+
+    <!-- KPI CARDS -->
+    <div class="row mb-5">
+        <div class="col-md-4">
+            <div class="p-4 shadow-sm rounded" style="background:#e9f4ff;">
+                <h5 class="fw-bold" style="color:#1a2b4c;">Total Sales</h5>
+                <div class="fs-3 fw-bold">{{ "{:,.0f}".format(total_sales) }}</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 shadow-sm rounded" style="background:#e9f4ff;">
+                <h5 class="fw-bold" style="color:#1a2b4c;">Customers</h5>
+                <div class="fs-3 fw-bold">{{ "{:,.0f}".format(total_customers) }}</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 shadow-sm rounded" style="background:#e9f4ff;">
+                <h5 class="fw-bold" style="color:#1a2b4c;">Products</h5>
+                <div class="fs-3 fw-bold">{{ "{:,.0f}".format(total_products) }}</div>
+            </div>
+        </div>
+    </div>
+
+     <!-- Profit -->
+    <div class="col-lg-3 col-md-6 mb-4">
+    <div class="card shadow-sm border-0" style="border-left: 4px solid #28a745;">
+        <div class="card-body">
+            <h6 class="text-muted text-uppercase fw-bold mb-2">Profit Margin</h6>
+            <h3 class="fw-bold" style="color:#28a745;">
+                {{ "{:,.2f}%".format(profit_margin) }}
+            </h3>
+            <p class="mb-0 text-muted">
+                Profit: {{ "{:,.2f}".format(profit) }}
+            </p>
+        </div>
+    </div>
+    </div>
+
+    <!-- SALES CHART -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h4 class="fw-bold" style="color:#1a2b4c;">Sales Trends Over Months</h4>
+            <canvas id="salesChart"></canvas>
+        </div>
+        <div class="col-lg-4">
+            <h4 class="fw-bold" style="color:#1a2b4c;">Top Customers</h4>
+            <ul class="list-group mt-3">
+                {% for row in top_customers %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>{{ row[0] }}</span>
+                    <span class="fw-bold">{{ "{:,.2f}".format(row[2]) }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- TOP PRODUCTS TABLE -->
+    <div class="mb-4">
+        <h4 class="fw-bold" style="color:#1a2b4c;">Top Products</h4>
+        <div class="table-responsive mt-3">
+            <table class="table table-striped table-sm align-middle">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Subcategory</th>
+                        <th>Total Sales</th>
+                        <th>Total Qty</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in top_products %}
+                    <tr>
+                        <td>{{ row[0] }}</td>
+                        <td>{{ row[1] }}</td>
+                        <td>{{ row[2] }}</td>
+                        <td>{{ row[3] }}</td>
+                        <td>{{ row[4] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('salesChart');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: {{ months|tojson }},
+            datasets: [{
+                label: 'Sales',
+                data: {{ sales|tojson }},
+                borderColor: '#1a73e8',
+                backgroundColor: 'rgba(26,115,232,0.2)',
+                borderWidth: 2,
+                tension: 0.3
+            }]
+        }
+    });
+</script>
+
+{% endblock %}

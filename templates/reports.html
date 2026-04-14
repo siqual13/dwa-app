@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5">
+
+    <h1 class="fw-bold mb-4" style="color:#1a2b4c;">Reports</h1>
+
+    <div class="list-group">
+
+        <a href="/reports/sales_by_date" class="list-group-item list-group-item-action">
+            Sales by Date (with parameters)
+        </a>
+
+        <a href="/reports/sales_by_customer" class="list-group-item list-group-item-action">
+            Sales by Customer (with parameters)
+        </a>
+
+        <a href="/reports/sales_by_product" class="list-group-item list-group-item-action">
+            Sales by Product (with parameters)
+        </a>
+
+        <a href="/reports/top_products" class="list-group-item list-group-item-action">
+            Top Products
+        </a>
+
+        <a href="/reports/top_customers" class="list-group-item list-group-item-action">
+            Top Customers
+        </a>
+
+        <a href="/reports/sales_by_country" class="list-group-item list-group-item-action">
+            Sales by Country
+        </a>
+
+        <a href="/reports/category_performance" class="list-group-item list-group-item-action">
+            Category Performance
+        </a>
+
+        <a href="/reports/monthly_growth" class="list-group-item list-group-item-action">
+            Monthly Growth
+        </a>
+
+        <a href="/reports/customer_activity" class="list-group-item list-group-item-action">
+            Customer Activity (with parameters)
+        </a>
+
+        <a href="/reports/product_performance" class="list-group-item list-group-item-action">
+            Product Performance Over Time (with parameters)
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
